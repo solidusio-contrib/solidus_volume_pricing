@@ -17,17 +17,19 @@ gem "rails", rails_requirement_string
 # Provides basic authentication functionality for testing parts of your engine
 gem "solidus_auth_devise"
 
+rails_version = Gem::Requirement.new(rails_requirement_string).requirements[0][1]
 case ENV.fetch("DB", nil)
 when "mysql"
   gem "mysql2"
 when "postgresql"
   gem "pg"
 else
-  rails_version = Gem::Requirement.new(rails_requirement_string).requirements[0][1]
   sqlite_version = (rails_version < Gem::Version.new(7.2)) ? "~> 1.4" : "~> 2.0"
-
   gem "sqlite3", sqlite_version
 end
+
+json_version = (rails_version < Gem::Version.new(8.1)) ? "~> 2.0" : "~> 3.0"
+gem "json", json_version
 
 # Use a local Gemfile to include development dependencies that might not be
 # relevant for the project or for other contributors, e.g. pry-byebug.
