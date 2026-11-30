@@ -7,6 +7,22 @@ module Spree
 
       private
 
+      def permitted_resource_params
+        params.require(:volume_price_model).permit(
+          :name,
+          volume_prices_attributes: [
+            :id,
+            :name,
+            :discount_type,
+            :range,
+            :amount,
+            :position,
+            :role_id,
+            :_destroy
+          ]
+        )
+      end
+
       def location_after_save
         if @volume_price_model.created_at == @volume_price_model.updated_at
           edit_admin_volume_price_model_url(@volume_price_model)
