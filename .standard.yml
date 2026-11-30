@@ -1,0 +1,6 @@
+parallel: true
+format: progress
+ruby_version: 3.2
+ignore:
+  - "spec/dummy/**/*"
+  - "dummy-app/**/*"
