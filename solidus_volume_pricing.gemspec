@@ -17,7 +17,7 @@ Gem::Specification.new do |spec|
   spec.metadata["source_code_uri"] = "https://github.com/solidusio-contrib/solidus_volume_pricing"
   spec.metadata["changelog_uri"] = "https://github.com/solidusio-contrib/solidus_volume_pricing/releases"
 
-  spec.required_ruby_version = Gem::Requirement.new(">= 3.0", "< 4")
+  spec.required_ruby_version = Gem::Requirement.new(">= 3.0", "< 5")
 
   # Specify which files should be added to the gem when it is released.
   # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
@@ -31,7 +31,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency "solidus_backend", [">= 4.0", "< 5"]
   spec.add_dependency "solidus_core", [">= 4.0", "< 5"]
   spec.add_dependency "solidus_support", [">= 0.15.0", "< 1"]
-  spec.add_dependency "coffee-rails"
   spec.add_dependency "deface"
   spec.add_dependency "sassc-rails"
 
