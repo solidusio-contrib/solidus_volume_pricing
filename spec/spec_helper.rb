@@ -26,6 +26,7 @@ SolidusDevSupport::TestingSupport::Factories.load_for(SolidusVolumePricing::Engi
 RSpec.configure do |config|
   config.infer_spec_type_from_file_location!
   config.use_transactional_fixtures = false
+  config.include Devise::Test::ControllerHelpers, type: :controller
 
   if Spree.solidus_gem_version < Gem::Version.new("2.11")
     config.extend Spree::TestingSupport::AuthorizationHelpers::Request, type: :system
