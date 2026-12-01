@@ -12,6 +12,8 @@ gem "solidus", github: "solidusio/solidus", branch: branch
 gem "solidus_frontend"
 
 rails_requirement_string = ENV.fetch("RAILS_VERSION", "~> 8.0")
+# CI passes bare versions such as "8.1", which Bundler reads as "= 8.1.0".
+rails_requirement_string = "~> #{rails_requirement_string}.0" if rails_requirement_string.match?(/\A\d+\.\d+\z/)
 gem "rails", rails_requirement_string
 
 # Provides basic authentication functionality for testing parts of your engine
