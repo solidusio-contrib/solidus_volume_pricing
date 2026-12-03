@@ -30,7 +30,7 @@ else
   gem "sqlite3", sqlite_version
 end
 
-gem "json", "~> 2.0" if rails_version < Gem::Version.new(8.1)
+gem "json", "~> 3.2" if rails_version < Gem::Version.new(8.1)
 
 # Use a local Gemfile to include development dependencies that might not be
 # relevant for the project or for other contributors, e.g. pry-byebug.
